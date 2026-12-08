@@ -1,0 +1,139 @@
+{
+  "info": {
+    "_postman_id": "9f8acb6e-71ce-4a54-a1f1-taskflow",
+    "name": "TaskFlow API",
+    "description": "Task Management System API tests. Create a task first; its ID is saved automatically.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "taskId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Health check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/health"
+      }
+    },
+    {
+      "name": "Create task",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "const json = pm.response.json();",
+              "if (json.data && json.data._id) pm.collectionVariables.set('taskId', json.data._id);"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Test task from Postman\",\n  \"description\": \"Check create endpoint\",\n  \"priority\": \"High\",\n  \"status\": \"Pending\",\n  \"dueDate\": \"2026-12-10\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "Get all tasks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "Get task by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "Update task",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\",\n  \"priority\": \"Medium\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "Filter pending",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?status=Pending"
+      }
+    },
+    {
+      "name": "Filter high priority",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?priority=High"
+      }
+    },
+    {
+      "name": "Search tasks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?search=Test"
+      }
+    },
+    {
+      "name": "Sort by latest",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?sort=latest"
+      }
+    },
+    {
+      "name": "Task summary",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/stats"
+      }
+    },
+    {
+      "name": "Delete task",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "info": {
+    "_postman_id": "d71a6f18-4a2d-4b5c-a019-22c44d5d3101",
+    "name": "Task Management API",
+    "description": "Requests for the Task Management System milestone project.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000"
+    },
+    {
+      "key": "taskId",
+      "value": "PASTE_CREATED_TASK_ID_HERE"
+    }
+  ],
+  "item": [
+    {
+      "name": "Check server",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/"
+      }
+    },
+    {
+      "name": "Create task",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Complete Node.js Assignment\",\n  \"description\": \"Build a REST API using Express\",\n  \"priority\": \"High\",\n  \"status\": \"Pending\",\n  \"dueDate\": \"2026-12-10\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "Get all tasks",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    },
+    {
+      "name": "Get task by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "Update task",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"In Progress\",\n  \"priority\": \"High\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "Delete task",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+      }
+    },
+    {
+      "name": "Filter by status",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?status=Pending"
+      }
+    },
+    {
+      "name": "Filter by priority",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?priority=High"
+      }
+    },
+    {
+      "name": "Search title",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?search=assignment"
+      }
+    },
+    {
+      "name": "Sort latest",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?sort=latest"
+      }
+    },
+    {
+      "name": "Sort by due date",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks?sort=dueDate"
+      }
+    },
+    {
+      "name": "Task summary",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/stats"
+      }
+    },
+    {
+      "name": "Invalid task ID (400)",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/api/tasks/not-a-valid-id"
+      }
+    },
+    {
+      "name": "Invalid status (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Test invalid status\",\n  \"status\": \"Started\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/api/tasks"
+      }
+    }
+  ]
+}

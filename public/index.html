@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TaskFlow | Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><span class="brand-mark">✓</span><span>TaskFlow</span></div>
+      <p class="nav-label">WORKSPACE</p>
+      <button class="nav-item active" id="allNav">▦ <span>All tasks</span></button>
+      <button class="nav-item" data-status="Pending">◷ <span>Pending</span></button>
+      <button class="nav-item" data-status="In Progress">↻ <span>In progress</span></button>
+      <button class="nav-item" data-status="Completed">✓ <span>Completed</span></button>
+      <div class="sidebar-bottom"><div class="mini-avatar">S</div><div><strong>My workspace</strong><small>Personal planner</small></div></div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div><p class="eyebrow">YOUR WORKSPACE</p><h1>Task overview</h1></div>
+        <button class="primary-btn" id="openModalBtn">＋ Add new task</button>
+      </header>
+
+      <section class="welcome">
+        <div><p class="eyebrow light">LET'S GET THINGS DONE</p><h2>Make today count.</h2><p>Plan your work, stay focused, and keep moving forward.</p></div>
+        <div class="welcome-art">✦</div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-icon purple">▦</div><p>Total tasks</p><strong id="totalCount">0</strong><small>All your tasks</small></article>
+        <article class="stat-card"><div class="stat-icon orange">◷</div><p>Pending</p><strong id="pendingCount">0</strong><small>Waiting to start</small></article>
+        <article class="stat-card"><div class="stat-icon blue">↻</div><p>In progress</p><strong id="progressCount">0</strong><small>Currently working on</small></article>
+        <article class="stat-card"><div class="stat-icon green">✓</div><p>Completed</p><strong id="completedCount">0</strong><small>Nicely done</small></article>
+      </section>
+
+      <section class="tasks-section">
+        <div class="section-heading"><div><h2>Your tasks</h2><p>Keep track of everything that matters.</p></div></div>
+        <div class="toolbar">
+          <label class="search-box">⌕ <input id="searchInput" type="search" placeholder="Search tasks..."></label>
+          <select id="statusFilter"><option value="">All statuses</option><option>Pending</option><option>In Progress</option><option>Completed</option></select>
+          <select id="priorityFilter"><option value="">All priorities</option><option>Low</option><option>Medium</option><option>High</option></select>
+          <select id="sortFilter"><option value="latest">Newest first</option><option value="oldest">Oldest first</option><option value="dueDate">Due date</option></select>
+        </div>
+        <div id="taskList" class="task-list"><div class="loading">Loading your tasks...</div></div>
+      </section>
+      <footer>TaskFlow · A simple space to organize your day</footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="taskModal">
+    <form class="modal" id="taskForm">
+      <div class="modal-heading"><div><p class="eyebrow">TASK DETAILS</p><h2 id="modalTitle">Create a task</h2></div><button type="button" class="close-btn" id="closeModalBtn">×</button></div>
+      <label>Task title <input id="titleInput" required maxlength="120" placeholder="e.g. Complete project report"></label>
+      <label>Description <textarea id="descriptionInput" rows="3" placeholder="Add a few details..."></textarea></label>
+      <div class="form-row">
+        <label>Status<select id="taskStatus"><option>Pending</option><option>In Progress</option><option>Completed</option></select></label>
+        <label>Priority<select id="taskPriority"><option>Medium</option><option>Low</option><option>High</option></select></label>
+      </div>
+      <label>Due date <input id="dueDateInput" type="date"></label>
+      <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelBtn">Cancel</button><button class="primary-btn" type="submit" id="saveBtn">Save task</button></div>
+      <p id="formError" class="form-error"></p>
+    </form>
+  </div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
